@@ -21,7 +21,6 @@ dependencies {
 
 if (pluginManager.hasPlugin('org.podval.conventions.publish')) {
   podvalPublish {
-    gitHubRepository = 'opentorah/opentorah'
     inceptionYear = '2009'
     orgName = 'Open Torah Project'
     orgUrl = 'https://www.opentorah.org'
