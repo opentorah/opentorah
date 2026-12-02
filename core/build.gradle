@@ -13,7 +13,7 @@ final String catsVersion = '2.13.0'
 
 dependencies {
   // Substituted from the xml composite build when that checkout is present.
-  api 'org.podval:org.podval.xml:0.8.0'
+  api 'org.podval:org.podval.xml:0.9.1'
 
   implementation 'com.kosherjava:zmanim:3.1.0'
 
