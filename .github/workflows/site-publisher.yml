@@ -43,6 +43,8 @@ jobs:
           key: playwright-${{ runner.os }}-ms-playwright
 
       - name: Generate Site
+        env:
+          SITE_PUBLISHER_PRODUCTION: "true"
         run: ./gradlew --no-daemon :docs:generateSite
 
       - name: Upload GitHub Pages from './docs/_site' as an Artifact

@@ -16,6 +16,16 @@ dependencies {
 
 site {
   treatErrorsAsWarnings = true
+  // Local builds leave this false. The Pages workflow sets SITE_PUBLISHER_PRODUCTION=true.
+  // Read it during configuration: generateSite adds --production only when this is true, and a
+  // configuration-cache hit otherwise replays the earlier process environment, which Site still
+  // treats as --production when the flag is absent.
+  production.set(
+    providers.environmentVariable("SITE_PUBLISHER_PRODUCTION")
+      .map { it.equalsIgnoreCase("true") }
+      .orElse(false)
+      .get()
+  )
 }
 
 final File buildDirectory = layout.buildDirectory.asFile.get()
