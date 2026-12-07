@@ -1,0 +1,9 @@
+repo: opentorah/opentorah
+self: OpenTorah/opentorah.org
+includes:
+  - repo: dubinsky/podval-gradle
+    path: Podval/podval-gradle
+  - repo: dubinsky/site-publisher
+    path: Podval/site-publisher
+  - repo: dubinsky/xml
+    path: Podval/xml
