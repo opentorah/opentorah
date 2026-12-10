@@ -17,7 +17,7 @@ pluginManagement {
   if (file(conventionsDir).isDirectory() && file("${conventionsDir}/settings.gradle").isFile()) {
     includeBuild conventionsDir
   }
-  // Composite: plugin id. Library substitution is the settings-body includeBuild below.
+  // Plugin id. Library substitution is the settings plugin reading .podval/composites.yml.
   // Override with -PsitePublisherDir=. Missing directory (CI): resolve both from Maven Central.
   final String publisherPluginDir =
     providers.gradleProperty('sitePublisherDir').getOrElse('../../Podval/site-publisher')
@@ -27,7 +27,7 @@ pluginManagement {
 }
 
 plugins {
-  id 'org.podval.conventions.settings' version '0.5.0'
+  id 'org.podval.conventions.settings' version '0.6.0'
 }
 
 rootProject.name = 'opentorah'
@@ -39,22 +39,3 @@ include ':texts'
 project(':texts').name = 'opentorah-texts'
 
 include ':docs'
-
-// Composite: substitute org.podval:org.podval.xml from a local xml checkout.
-// Override with -PxmlDir=/path/to/xml. If the directory is missing, Gradle
-// resolves the artifact from Maven Central. GitHub CI does not check out xml.
-final File xmlDir = file(
-  providers.gradleProperty('xmlDir').getOrElse('../../Podval/xml')
-)
-if (xmlDir.isDirectory() && new File(xmlDir, 'settings.gradle').isFile()) {
-  includeBuild(xmlDir)
-}
-
-// Composite: substitute org.podval.tools:org.podval.tools.publisher (library child).
-// Same directory as pluginManagement includeBuild; required now that the library is not the root.
-final File publisherDir = file(
-  providers.gradleProperty('sitePublisherDir').getOrElse('../../Podval/site-publisher')
-)
-if (publisherDir.isDirectory() && new File(publisherDir, 'settings.gradle').isFile()) {
-  includeBuild(publisherDir)
-}
