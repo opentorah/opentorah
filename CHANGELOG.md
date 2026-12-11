@@ -5,6 +5,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+- chore: dependency updates
 - Pin xml 0.9.1.
 - Plugin id `org.podval.tools.site-publisher` on `:docs` (`generateSite` / `serveSite`, still `dependsOn generateTables`).
 - texts: axis catalog is `Terms.xml` (`<term id selector="yes">`); pin `org.podval:org.podval.xml` 0.8.0.
