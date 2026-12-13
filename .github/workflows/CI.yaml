@@ -23,4 +23,4 @@ jobs:
 
       - name: Build and test
         working-directory: ${{ steps.composites.outputs.working-directory }}
-        run: ./gradlew build
+        run: ./gradlew build -x :docs:generateSite
