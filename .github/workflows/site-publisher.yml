@@ -37,7 +37,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
 
       - name: Cache Playwright browsers
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.gradle/ms-playwright
           key: playwright-${{ runner.os }}-ms-playwright
