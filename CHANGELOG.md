@@ -5,6 +5,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+- Recognize plugin id `org.podval.tools.scala` in `configure.gradle`.
 - Pin org.podval.tools.scalajs 2.5.0.
 - chore: dependency updates
 - Pin xml 0.9.1.

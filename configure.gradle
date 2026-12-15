@@ -4,7 +4,7 @@ pluginManager.apply 'org.podval.conventions'
 podval.scalaCompilerParameters.remove('-source:future')
 
 // Published artifactIds stay opentorah-core and opentorah-texts.
-if (pluginManager.hasPlugin('org.podval.tools.scalajs')) {
+if (pluginManager.hasPlugin('org.podval.tools.scala')) {
   scalaBackend {
     useArtifactSuffix = false
   }
