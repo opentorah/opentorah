@@ -202,21 +202,21 @@
 
       <!-- Intermediate Blessings -->
       <chapter>
-        <name lang="he" n="נוסח ברכות-וזהו נוסח כל הברכות"/>
+        <name lang="he" n="וזהו נוסח כל הברכות-נוסח הוידוי"/>
         <name lang="ru" n="Текст каждого из средних благословений... зачитывать их не обязан."/>
         <name lang="en" n="And this is the text of all the middle blessings... The middle blessing... nothing more is required."/>
       </chapter>
 
       <!-- Confession -->
       <chapter>
-        <name lang="he" n="וזהו נוסח כל הברכות-נוסח הוידוי"/>
+        <name lang="he" n="נוסח הוידוי-נוסח ברכת המזון"/>
         <name lang="ru" n="Порядок молитв всего года... Да будут угодны Тебе слова уст... и т.д."/>
         <name lang="en" n="The text of viddui..."/>
       </chapter>
 
       <!-- Grace After Meals -->
       <chapter>
-        <name lang="he" n="נוסח הוידוי-אשיש בה׳"/>
+        <name lang="he" n="נוסח ברכת המזון-אשיש בה׳"/>
         <name lang="ru" n="ТЕКСТ БЛАГОСЛОВЕНИЯ ПОСЛЕ ТРАПЕЗЫ... Благословен дающий силы усталым"/>
         <name lang="en" n="Text of blessing after a Meal... I will greatly rejoice in the L-rd"/>
       </chapter>
