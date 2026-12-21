@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+- Pushing a `v*` tag no longer starts Maven Central publication.
+  `publish.yaml` (`workflow_dispatch` on `master`) is the publishing entry.
 - texts: repair shifted Seder Tefilot Hebrew chapter 3–5 names; lesson 37 follows chapter 5.
 - Recognize plugin id `org.podval.tools.scala` in `configure.gradle`.
 - Pin org.podval.tools.scalajs 2.5.0.
