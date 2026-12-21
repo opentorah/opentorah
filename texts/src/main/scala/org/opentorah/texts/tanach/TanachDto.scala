@@ -11,44 +11,41 @@ private[tanach] final case class BookDto(
   names: Seq[Name] = Seq.empty,
   chapters: Seq[ChapterDto] = Seq.empty,
   weeks: Seq[ParshaWeekDto] = Seq.empty,
-  @Modifier.rename("day") days: Seq[NumberedSpanDto] = Seq.empty,
-  @Modifier.rename("weekDay") weekDays: Seq[NumberedSpanDto] = Seq.empty,
-  @Modifier.rename("book") books: Seq[NumberedSpanDto] = Seq.empty
-) derives CanEqual:
+  @Modifier.config(XmlCodec.Element, "day") days: Seq[NumberedSpanDto] = Seq.empty,
+  @Modifier.config(XmlCodec.Element, "weekDay") weekDays: Seq[NumberedSpanDto] = Seq.empty,
+  @Modifier.config(XmlCodec.Element, "book") books: Seq[NumberedSpanDto] = Seq.empty
+) derives CanEqual, Schema:
   def bookNames: Names = Names.fromDefaultName(n, names)
   def chapterLengths: Chapters =
     Collections.requireConsecutive(chapters, _.n, "chapter")
     Chapters(chapters.map(_.length))
 
 private[tanach] object BookDto:
-  given schema: Schema[BookDto] = Schema.derived
   val codec: XmlCodec[BookDto] = XmlCodec.derived
 
 private[tanach] final case class ChapterDto(
   n: Int,
   length: Int
-) derives CanEqual
+) derives CanEqual, Schema
 
 private[tanach] object ChapterDto:
-  given schema: Schema[ChapterDto] = Schema.derived
   val codec: XmlCodec[ChapterDto] = XmlCodec.derived
 
 @Modifier.config(XmlCodec.Element, "maftir")
 private[tanach] final case class SpanDto(
   from: Option[String] = None,
   to: Option[String] = None
-) derives CanEqual:
+) derives CanEqual, Schema:
   def span: SpanParsed = SpanParsed(VerseParsed.parseOpt(from), VerseParsed.parseOpt(to))
 
 private[tanach] object SpanDto:
-  given schema: Schema[SpanDto] = Schema.derived
   val codec: XmlCodec[SpanDto] = XmlCodec.derived
 
 private[tanach] final case class NumberedSpanDto(
   n: Int,
   from: Option[String] = None,
   to: Option[String] = None
-) derives CanEqual:
+) derives CanEqual, Schema:
   def numbered: WithNumber[SpanParsed] =
     WithNumber(n, SpanParsed(VerseParsed.parseOpt(from), VerseParsed.parseOpt(to)))
   def numberedSemi: Torah.Numbered =
@@ -60,12 +57,11 @@ private[tanach] final case class DayDto(
   combined: Option[Boolean] = None,
   from: Option[String] = None,
   to: Option[String] = None
-) derives CanEqual:
+) derives CanEqual, Schema:
   def span: Torah.Numbered =
     WithNumber(n, SpanParsed(VerseParsed.parseOpt(from), VerseParsed.parseOpt(to)).semiResolve)
 
 private[tanach] object DayDto:
-  given schema: Schema[DayDto] = Schema.derived
   val codec: XmlCodec[DayDto] = XmlCodec.derived
 
 @Modifier.config(XmlCodec.Element, "week")
@@ -73,14 +69,13 @@ private[tanach] final case class ParshaWeekDto(
   from: Option[String] = None,
   to: Option[String] = None,
   names: Seq[Name] = Seq.empty,
-  @Modifier.rename("aliyah") aliyot: Seq[NumberedSpanDto] = Seq.empty,
+  @Modifier.config(XmlCodec.Element, "aliyah") aliyot: Seq[NumberedSpanDto] = Seq.empty,
   days: Seq[DayDto] = Seq.empty,
   maftirs: Seq[SpanDto] = Seq.empty
-) derives CanEqual:
+) derives CanEqual, Schema:
   def weekNames: Names = Names.fromDefaultName(None, names)
   def span: SpanSemiResolved =
     SpanParsed(VerseParsed.parseOpt(from), VerseParsed.parseOpt(to)).semiResolve
 
 private[tanach] object ParshaWeekDto:
-  given schema: Schema[ParshaWeekDto] = Schema.derived
   val codec: XmlCodec[ParshaWeekDto] = XmlCodec.derived

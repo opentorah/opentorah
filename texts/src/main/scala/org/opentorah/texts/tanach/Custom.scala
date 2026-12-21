@@ -66,10 +66,9 @@ object Custom extends Names.Loader[Custom], HasValues.FindByName[Custom]:
     names: Seq[Name],
     children: Seq[Entry] = Seq.empty,
     @Modifier.config(XmlCodec.Element, "comment") comment: Option[String] = None
-  ) derives CanEqual
+  ) derives CanEqual, Schema
 
   private object Entry:
-    given schema: Schema[Entry] = Schema.derived
     val codec: XmlCodec[Entry] = XmlCodec.derived
 
   private lazy val loaded: (Seq[Names], Map[Custom, Option[Custom]], Map[Custom, Option[String]]) =

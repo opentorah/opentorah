@@ -54,10 +54,9 @@ object MishnehTorah extends Stores[?]:
     n: Int,
     names: Seq[Name] = Seq.empty,
     parts: Seq[PartDto] = Seq.empty
-  ) derives CanEqual
+  ) derives CanEqual, Schema
 
   private object BookDto:
-    given schema: Schema[BookDto] = Schema.derived
     val codec: XmlCodec[BookDto] = XmlCodec.derived
     def toBook(dto: BookDto): Book =
       val parts: Seq[Part] = dto.parts.map(PartDto.toPart)
@@ -69,10 +68,9 @@ object MishnehTorah extends Stores[?]:
     chapters: Int,
     names: Seq[Name] = Seq.empty,
     chapterElems: Seq[ChapterDto] = Seq.empty
-  ) derives CanEqual
+  ) derives CanEqual, Schema
 
   private object PartDto:
-    given schema: Schema[PartDto] = Schema.derived
     val codec: XmlCodec[PartDto] = XmlCodec.derived
     def toPart(dto: PartDto): Part =
       val names: Names = Names(dto.names)
@@ -83,19 +81,17 @@ object MishnehTorah extends Stores[?]:
 
   private final case class ChapterDto(
     names: Seq[Name] = Seq.empty
-  ) derives CanEqual
+  ) derives CanEqual, Schema
 
   private object ChapterDto:
-    given schema: Schema[ChapterDto] = Schema.derived
     val codec: XmlCodec[ChapterDto] = XmlCodec.derived
 
   private final case class WorkDto(
     names: Seq[Name] = Seq.empty,
     books: Seq[BookDto] = Seq.empty
-  ) derives CanEqual
+  ) derives CanEqual, Schema
 
   private object WorkDto:
-    given schema: Schema[WorkDto] = Schema.derived
     val codec: XmlCodec[WorkDto] = XmlCodec.derived
 
   private lazy val work: WorkDto =

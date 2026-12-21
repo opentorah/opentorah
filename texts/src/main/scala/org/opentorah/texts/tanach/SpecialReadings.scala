@@ -49,10 +49,9 @@ object SpecialReadings:
     torah: Seq[Xml.Element] = Seq.empty,
     maftir: Seq[Xml.Element] = Seq.empty,
     haftarah: Seq[Xml.Element] = Seq.empty
-  ) derives CanEqual
+  ) derives CanEqual, Schema
 
   private object DayDto:
-    given schema: Schema[DayDto] = Schema.derived
     val codec: XmlCodec[DayDto] = XmlCodec.derived
 
   private lazy val readings: Map[(String, Slot), (Xml.Element, Boolean)] =

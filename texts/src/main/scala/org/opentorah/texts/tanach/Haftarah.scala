@@ -246,10 +246,9 @@ object Haftarah extends WithBookSpans[Tanach.Prophets]:
     n: Option[Int] = None,
     partial: Option[Boolean] = None,
     customs: Seq[CustomDto] = Seq.empty
-  ) derives CanEqual
+  ) derives CanEqual, Schema
 
   private object HaftarahDto:
-    given schema: Schema[HaftarahDto] = Schema.derived
     val codec: XmlCodec[HaftarahDto] = XmlCodec.derived
 
   private final case class WeekDto(
@@ -259,11 +258,10 @@ object Haftarah extends WithBookSpans[Tanach.Prophets]:
     book: Option[String] = None,
     customs: Seq[CustomDto] = Seq.empty,
     @Modifier.config(XmlCodec.Element, "comment") comment: Option[String] = None
-  ) derives CanEqual:
+  ) derives CanEqual, Schema:
     def asHaftarah: HaftarahDto = HaftarahDto(book = book, customs = customs)
 
   private object WeekDto:
-    given schema: Schema[WeekDto] = Schema.derived
     val codec: XmlCodec[WeekDto] = XmlCodec.derived
 
   private final case class CustomDto(
@@ -274,10 +272,9 @@ object Haftarah extends WithBookSpans[Tanach.Prophets]:
     spans: Seq[SpanDto] = Seq.empty,
     variants: Seq[VariantDto] = Seq.empty,
     @Modifier.config(XmlCodec.Element, "comment") comment: Option[String] = None
-  ) derives CanEqual
+  ) derives CanEqual, Schema
 
   private object CustomDto:
-    given schema: Schema[CustomDto] = Schema.derived
     val codec: XmlCodec[CustomDto] = XmlCodec.derived
 
   private final case class VariantDto(
@@ -285,23 +282,21 @@ object Haftarah extends WithBookSpans[Tanach.Prophets]:
     sources: Option[String] = None,
     spans: Seq[SpanDto] = Seq.empty,
     @Modifier.config(XmlCodec.Element, "comment") comment: Option[String] = None
-  ) derives CanEqual
+  ) derives CanEqual, Schema
 
   private object VariantDto:
-    given schema: Schema[VariantDto] = Schema.derived
     val codec: XmlCodec[VariantDto] = XmlCodec.derived
 
   private final case class SpanDto(
     book: Option[String] = None,
     from: Option[String] = None,
     to: Option[String] = None
-  ) derives CanEqual:
+  ) derives CanEqual, Schema:
     def parsed: BookSpanParsed = BookSpanParsed(
       book = book.map(_.trim).filter(_.nonEmpty),
       span = SpanParsed(VerseParsed.parseOpt(from), VerseParsed.parseOpt(to))
     )
 
   private object SpanDto:
-    given schema: Schema[SpanDto] = Schema.derived
     val codec: XmlCodec[SpanDto] = XmlCodec.derived
 
