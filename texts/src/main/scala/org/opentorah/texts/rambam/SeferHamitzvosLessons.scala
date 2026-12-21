@@ -36,41 +36,36 @@ object SeferHamitzvosLessons extends Stores[?]:
   private final case class LessonDto(
     n: Int,
     parts: Seq[PartDto]
-  ) derives CanEqual
+  ) derives CanEqual, Schema
 
   private object LessonDto:
-    given schema: Schema[LessonDto] = Schema.derived
     val codec: XmlCodec[LessonDto] = XmlCodec.derived
     def toParts(dto: LessonDto): Seq[Part] = dto.parts.map(PartDto.toPart)
 
-  private sealed trait PartDto derives CanEqual
+  private sealed trait PartDto derives CanEqual, Schema
 
   private final case class PositiveDto(
     n: Int
-  ) extends PartDto derives CanEqual
+  ) extends PartDto derives CanEqual, Schema
 
   private object PositiveDto:
-    given schema: Schema[PositiveDto] = Schema.derived
     val codec: XmlCodec[PositiveDto] = XmlCodec.derived
 
   private final case class NegativeDto(
     n: Int
-  ) extends PartDto derives CanEqual
+  ) extends PartDto derives CanEqual, Schema
 
   private object NegativeDto:
-    given schema: Schema[NegativeDto] = Schema.derived
     val codec: XmlCodec[NegativeDto] = XmlCodec.derived
 
   private final case class NamedDto(
     names: Seq[Name] = Seq.empty
-  ) extends PartDto derives CanEqual
+  ) extends PartDto derives CanEqual, Schema
 
   private object NamedDto:
-    given schema: Schema[NamedDto] = Schema.derived
     val codec: XmlCodec[NamedDto] = XmlCodec.derived
 
   private object PartDto:
-    given schema: Schema[PartDto] = Schema.derived
     val codec: XmlCodec[PartDto] = XmlCodec.derived
     def toPart(dto: PartDto): Part = dto match
       case PositiveDto(n) => Positive(n)

@@ -72,10 +72,9 @@ object ReadingSources:
     url: Option[String] = None,
     combines: Option[String] = None,
     @Modifier.config(XmlCodec.Element, "comment") comment: Option[String] = None
-  ) derives CanEqual
+  ) derives CanEqual, Schema
 
   private object ParsedSource:
-    given schema: Schema[ParsedSource] = Schema.derived
     val codec: XmlCodec[ParsedSource] = XmlCodec.derived
 
     def toSource(parsed: ParsedSource): Source = Source(
