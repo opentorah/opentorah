@@ -6,7 +6,7 @@ on:
   pull_request:
 
 jobs:
-  build:
+  legacy:
     name: Build
     runs-on: ubuntu-latest
     steps:
@@ -26,3 +26,11 @@ jobs:
       - name: Build and test
         working-directory: ${{ steps.composites.outputs.working-directory }}
         run: ./gradlew build -x :docs:generateSite
+
+  build:
+    name: Build
+    permissions:
+      contents: read
+    uses: dubinsky/podval-gradle/.github/workflows/ci.yml@6837f7073ec8dda9687bc42f573e5e8d1b469b2b # v0.9.0
+    with:
+      gradle-arguments: "build -x :docs:generateSite"
