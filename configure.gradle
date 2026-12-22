@@ -24,6 +24,10 @@ if (pluginManager.hasPlugin('org.podval.conventions.publish')) {
     inceptionYear = '2009'
     orgName = 'Open Torah Project'
     orgUrl = 'https://www.opentorah.org'
+    developerId = 'dub'
+    developerName = 'Leonid Dubinsky'
     developerEmail = 'dub@opentorah.org'
+    developerUrl = 'https://dub.podval.org'
+    developerTimezone = '-5'
   }
 }
