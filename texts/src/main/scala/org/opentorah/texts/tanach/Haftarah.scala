@@ -274,18 +274,12 @@ object Haftarah extends WithBookSpans[Tanach.Prophets]:
     @Modifier.config(XmlCodec.Element, "comment") comment: Option[String] = None
   ) derives CanEqual, Schema
 
-  private object CustomDto:
-    val codec: XmlCodec[CustomDto] = XmlCodec.derived
-
   private final case class VariantDto(
     n: Option[String] = None,
     sources: Option[String] = None,
     spans: Seq[SpanDto] = Seq.empty,
     @Modifier.config(XmlCodec.Element, "comment") comment: Option[String] = None
   ) derives CanEqual, Schema
-
-  private object VariantDto:
-    val codec: XmlCodec[VariantDto] = XmlCodec.derived
 
   private final case class SpanDto(
     book: Option[String] = None,
@@ -296,7 +290,4 @@ object Haftarah extends WithBookSpans[Tanach.Prophets]:
       book = book.map(_.trim).filter(_.nonEmpty),
       span = SpanParsed(VerseParsed.parseOpt(from), VerseParsed.parseOpt(to))
     )
-
-  private object SpanDto:
-    val codec: XmlCodec[SpanDto] = XmlCodec.derived
 

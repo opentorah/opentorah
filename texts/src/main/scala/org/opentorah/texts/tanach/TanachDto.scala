@@ -28,18 +28,12 @@ private[tanach] final case class ChapterDto(
   length: Int
 ) derives CanEqual, Schema
 
-private[tanach] object ChapterDto:
-  val codec: XmlCodec[ChapterDto] = XmlCodec.derived
-
 @Modifier.config(XmlCodec.Element, "maftir")
 private[tanach] final case class SpanDto(
   from: Option[String] = None,
   to: Option[String] = None
 ) derives CanEqual, Schema:
   def span: SpanParsed = SpanParsed(VerseParsed.parseOpt(from), VerseParsed.parseOpt(to))
-
-private[tanach] object SpanDto:
-  val codec: XmlCodec[SpanDto] = XmlCodec.derived
 
 private[tanach] final case class NumberedSpanDto(
   n: Int,
@@ -61,9 +55,6 @@ private[tanach] final case class DayDto(
   def span: Torah.Numbered =
     WithNumber(n, SpanParsed(VerseParsed.parseOpt(from), VerseParsed.parseOpt(to)).semiResolve)
 
-private[tanach] object DayDto:
-  val codec: XmlCodec[DayDto] = XmlCodec.derived
-
 @Modifier.config(XmlCodec.Element, "week")
 private[tanach] final case class ParshaWeekDto(
   from: Option[String] = None,
@@ -76,6 +67,3 @@ private[tanach] final case class ParshaWeekDto(
   def weekNames: Names = Names.fromDefaultName(None, names)
   def span: SpanSemiResolved =
     SpanParsed(VerseParsed.parseOpt(from), VerseParsed.parseOpt(to)).semiResolve
-
-private[tanach] object ParshaWeekDto:
-  val codec: XmlCodec[ParshaWeekDto] = XmlCodec.derived
