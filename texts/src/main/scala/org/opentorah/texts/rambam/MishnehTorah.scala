@@ -57,7 +57,6 @@ object MishnehTorah extends Stores[?]:
   ) derives CanEqual, Schema
 
   private object BookDto:
-    val codec: XmlCodec[BookDto] = XmlCodec.derived
     def toBook(dto: BookDto): Book =
       val parts: Seq[Part] = dto.parts.map(PartDto.toPart)
       Collections.requireConsecutive(parts, _.number, "part")
@@ -71,7 +70,6 @@ object MishnehTorah extends Stores[?]:
   ) derives CanEqual, Schema
 
   private object PartDto:
-    val codec: XmlCodec[PartDto] = XmlCodec.derived
     def toPart(dto: PartDto): Part =
       val names: Names = Names(dto.names)
       if dto.chapterElems.isEmpty then PartWithNumberedChapters(dto.n, dto.chapters, names)
@@ -82,9 +80,6 @@ object MishnehTorah extends Stores[?]:
   private final case class ChapterDto(
     names: Seq[Name] = Seq.empty
   ) derives CanEqual, Schema
-
-  private object ChapterDto:
-    val codec: XmlCodec[ChapterDto] = XmlCodec.derived
 
   private final case class WorkDto(
     names: Seq[Name] = Seq.empty,

@@ -5,6 +5,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+- texts: drop unused child `XmlCodec.derived` vals; parent codecs inline those record schemas.
 - Pushing a `v*` tag no longer starts Maven Central publication.
   `publish.yaml` (`workflow_dispatch` on `master`) is the publishing entry.
 - texts: repair shifted Seder Tefilot Hebrew chapter 3–5 names; lesson 37 follows chapter 5.

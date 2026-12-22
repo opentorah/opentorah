@@ -48,25 +48,15 @@ object SeferHamitzvosLessons extends Stores[?]:
     n: Int
   ) extends PartDto derives CanEqual, Schema
 
-  private object PositiveDto:
-    val codec: XmlCodec[PositiveDto] = XmlCodec.derived
-
   private final case class NegativeDto(
     n: Int
   ) extends PartDto derives CanEqual, Schema
-
-  private object NegativeDto:
-    val codec: XmlCodec[NegativeDto] = XmlCodec.derived
 
   private final case class NamedDto(
     names: Seq[Name] = Seq.empty
   ) extends PartDto derives CanEqual, Schema
 
-  private object NamedDto:
-    val codec: XmlCodec[NamedDto] = XmlCodec.derived
-
   private object PartDto:
-    val codec: XmlCodec[PartDto] = XmlCodec.derived
     def toPart(dto: PartDto): Part = dto match
       case PositiveDto(n) => Positive(n)
       case NegativeDto(n) => Negative(n)
