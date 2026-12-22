@@ -10,10 +10,10 @@ import org.scalatest.matchers.should.Matchers
  * that exists -- now has to be checked.
  */
 final class SpecialReadingsDataTest extends AnyFlatSpec, Matchers:
-  private val root: Xml.Element = XmlParser.parseResource(
+  private val root: Xml.Element = XmlParser.parseResourceOrThrow(
     SpecialReadings.getClass,
     "SpecialReadings.xml"
-  ).fold(error => throw error, identity)
+  )
 
   private val days: Seq[Xml.Element] = root.childrenNamed("day")
 
