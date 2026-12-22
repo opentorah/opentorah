@@ -30,9 +30,9 @@ object VerseParsed:
   def parseOpt(value: Option[String]): VerseParsed =
     value.map(_.trim).filter(_.nonEmpty).fold(VerseParsed(None, None))(parse)
 
-  def decodeFrom(element: Xml.Element): VerseParsed = parseOpt(element.get("from"))
+  def decodeFrom(element: Xml.Element): VerseParsed = parseOpt(element.getNonEmpty("from"))
 
-  def decodeTo(element: Xml.Element): VerseParsed = parseOpt(element.get("to"))
+  def decodeTo(element: Xml.Element): VerseParsed = parseOpt(element.getNonEmpty("to"))
 
   private def positive(raw: String, whole: String): Int =
     val n: Int = raw.toIntOption.getOrElse(throw IllegalArgumentException(
