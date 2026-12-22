@@ -95,8 +95,7 @@ object MishnehTorah extends Stores[?]:
     val codec: XmlCodec[WorkDto] = XmlCodec.derived
 
   private lazy val work: WorkDto =
-    XmlParser.parseResource(getClass, "MishnehTorah.xml")
-      .flatMap(WorkDto.codec.decode)
+    WorkDto.codec.decode(XmlParser.parseResourceOrThrow(getClass, "MishnehTorah.xml"))
       .fold(error => throw error, identity)
 
   lazy val books: Seq[Book] =
