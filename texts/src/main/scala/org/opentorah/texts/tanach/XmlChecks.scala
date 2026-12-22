@@ -8,7 +8,7 @@ private[tanach] object XmlChecks:
     if !element.isNamed(name) then throw XmlError(s"Expected '$name', found '${element.getName.qName}'")
 
   def requireAttr(element: Xml.Element, name: String): String =
-    element.get(name).map(_.trim).filter(_.nonEmpty).getOrElse:
+    element.getNonEmpty(name).getOrElse:
       throw XmlError(s"Missing attribute '$name'")
 
   def requireNoOther(element: Xml.Element, allowed: Set[String]): Unit =

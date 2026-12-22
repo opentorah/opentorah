@@ -52,7 +52,7 @@ trait WithBookSpans[Book <: TanachBook]:
     def resolve: BookSpan = BookSpan(getBook(book.get), span.resolve)
 
   def decodeSpan(element: Xml.Element): BookSpanParsed = BookSpanParsed(
-    book = element.get("book").map(_.trim).filter(_.nonEmpty),
+    book = element.getNonEmpty("book"),
     span = SpanParsed.decode(element)
   )
 

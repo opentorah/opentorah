@@ -26,9 +26,9 @@ final class SpecialReadingsDataTest extends AnyFlatSpec, Matchers:
     XmlChecks.requireAttr(day, "n"),
     SpecialReadings.Slot(
       tag,
-      when = element.get("when").map(_.trim).filter(_.nonEmpty),
-      role = element.get("role").map(_.trim).filter(_.nonEmpty),
-      n = element.get("n").map(_.trim).filter(_.nonEmpty).map(_.toInt)
+      when = element.getNonEmpty("when"),
+      role = element.getNonEmpty("role"),
+      n = element.getNonEmpty("n").map(_.toInt)
     ),
     element
   )

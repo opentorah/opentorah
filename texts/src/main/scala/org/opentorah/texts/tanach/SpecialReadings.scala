@@ -78,9 +78,9 @@ object SpecialReadings:
 
   private def slotOf(element: Xml.Element): Slot = Slot(
     tag = element.getName.localName,
-    when = element.get("when").map(_.trim).filter(_.nonEmpty),
-    role = element.get("role").map(_.trim).filter(_.nonEmpty),
-    n = element.get("n").map(_.trim).filter(_.nonEmpty).map(_.toInt)
+    when = element.getNonEmpty("when"),
+    role = element.getNonEmpty("role"),
+    n = element.getNonEmpty("n").map(_.toInt)
   )
 
   private def readingFor(
