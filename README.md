@@ -1,10 +1,12 @@
 # Digital Judaica Done Right :)
 
 ![](https://github.com/opentorah/opentorah/workflows/CI/badge.svg)
+[![Maven Central](https://img.shields.io/maven-central/v/org.opentorah/opentorah-core)](https://central.sonatype.com/artifact/org.opentorah/opentorah-core)
+[![Maven Central](https://img.shields.io/maven-central/v/org.opentorah/opentorah-texts)](https://central.sonatype.com/artifact/org.opentorah/opentorah-texts)
 
 [Writings](http://www.opentorah.org) on the subject.
 
-Scala 3.9, Java 25, Gradle 9. Version **0.11.0**.
+Scala 3.10, Java 25, Gradle 9.
 Libraries `org.opentorah:opentorah-core` and `org.opentorah:opentorah-texts` publish to Maven Central.
 
 ```shell
