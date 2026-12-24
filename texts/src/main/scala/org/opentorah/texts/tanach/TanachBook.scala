@@ -3,7 +3,7 @@ package org.opentorah.texts.tanach
 import org.opentorah.util.Collections
 import org.podval.metadata.{HasName, Names}
 import org.podval.store.{By, Stores}
-import org.podval.xml.{Xml, XmlCodec, XmlError, XmlParser}
+import org.podval.xml.{XmlCodec, XmlError, XmlParser}
 
 trait TanachBook extends HasName, Stores[?] derives CanEqual: // all deriveds are objects; using eq
 
@@ -16,21 +16,17 @@ trait TanachBook extends HasName, Stores[?] derives CanEqual: // all deriveds ar
 private[tanach] object TanachBook:
   def valuesSeq: Seq[TanachBook] = Tanach.Book.valuesSeq
 
-  private val codec: XmlCodec[Parsed] = new XmlCodec[Parsed]:
-    override def elementName: String = "book"
-    override def isRecordLike: Boolean = true
+  private val codec: XmlCodec[Parsed] =
+    BookDto.codec.transformDecode(
+      to = (_, dto) => read(dto),
+      from = _ => throw XmlError("Tanach book is decode-only")
+    )
 
-    override def unsafeDecode(element: Xml.Element): Parsed = read(element)
-
-    private def read(element: Xml.Element): Parsed =
-      val dto: BookDto = BookDto.codec.unsafeDecode(element)
-      val names: Names = dto.bookNames
-      val chapters: Chapters = dto.chapterLengths
-      val book: TanachBook = HasName.find(valuesSeq, names)
-      book.parse(names, chapters, dto)
-
-    override def encodeNamed(elName: String, value: Parsed): Xml.Element =
-      throw XmlError("Tanach book is decode-only")
+  private def read(dto: BookDto): Parsed =
+    val names: Names = dto.bookNames
+    val chapters: Chapters = dto.chapterLengths
+    val book: TanachBook = HasName.find(valuesSeq, names)
+    book.parse(names, chapters, dto)
 
   private lazy val book2parsed: Map[TanachBook, Parsed] =
     val parsed: Seq[Parsed] =
