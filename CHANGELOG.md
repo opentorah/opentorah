@@ -5,6 +5,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+- Pages CI pins `publish-pages.yml` to `aa8ecd7253c7c340559de77d47fa15196e7c3a74`.
 - README uses live Maven Central badges and drops the hardcoded library version.
 - texts: decode `MishnehTorah.xml` with `decodeOrThrow`; optional Tanach attributes use `getNonEmpty`.
 - texts: drop unused child `XmlCodec.derived` vals; parent codecs inline those record schemas.
