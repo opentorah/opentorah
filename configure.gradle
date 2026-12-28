@@ -18,16 +18,3 @@ dependencies {
   testImplementation 'org.typelevel:discipline-scalatest_3:2.3.0'
   testImplementation "org.typelevel:algebra-laws_3:$catsVersion"
 }
-
-if (pluginManager.hasPlugin('org.podval.conventions.publish')) {
-  podvalPublish {
-    inceptionYear = '2009'
-    orgName = 'Open Torah Project'
-    orgUrl = 'https://www.opentorah.org'
-    developerId = 'dub'
-    developerName = 'Leonid Dubinsky'
-    developerEmail = 'dub@opentorah.org'
-    developerUrl = 'https://dub.podval.org'
-    developerTimezone = '-5'
-  }
-}
