@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   publish:
-    uses: dubinsky/site-publisher/.github/workflows/publish-pages.yml@99a3b0e0f2a8ca2feb2fe8888b05b250834b7ac7
+    uses: dubinsky/site-publisher/.github/workflows/publish-pages.yml@67c5f4331e75d9b27766b07cd8a245c640d1b77d # v0.14.2
     with:
       gradle-arguments: --no-daemon :docs:generateSite
       artifact-path: docs/_site
